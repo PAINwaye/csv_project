@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>CSV Data Manager</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="csv_file" required>
+
+        <div class="controls">
+
+            <select name="sort_column">
+                <option value="">Sort By</option>
+
+                {% for col in columns %}
+                    <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="sort_order">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+
+        </div>
+
+        <div class="controls">
+
+            <select name="filter_column">
+                <option value="">Filter Column</option>
+
+                {% for col in columns %}
+                    <option value="{{ col }}">{{ col }}</option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="filter_value" placeholder="Enter filter value">
+
+        </div>
+
+        <button type="submit">Process CSV</button>
+
+    </form>
+
+    {% if table %}
+        <h2>CSV Data</h2>
+
+        <div class="table-container">
+            {{ table|safe }}
+        </div>
+
+        <a href="/download">
+            <button class="download-btn">
+                Download CSV
+            </button>
+        </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
